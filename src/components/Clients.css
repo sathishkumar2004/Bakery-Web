@@ -1,0 +1,150 @@
+.clients {
+    background: var(--color-white);
+    overflow: hidden;
+}
+
+.clients-subtitle {
+    text-align: center;
+    color: var(--color-text-light);
+    font-size: 1.1rem;
+    margin-top: -2rem;
+    margin-bottom: var(--spacing-lg);
+}
+
+.clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.client-card {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-white));
+    padding: var(--spacing-lg);
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.client-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.client-card:hover::before {
+    opacity: 1;
+}
+
+.client-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(62, 39, 35, 0.2);
+}
+
+.client-logo {
+    font-size: 3.5rem;
+    margin-bottom: var(--spacing-sm);
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.client-card:hover .client-logo {
+    transform: scale(1.2);
+}
+
+.client-card h4 {
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.3rem;
+    transition: color 0.3s ease;
+}
+
+.client-card:hover h4 {
+    color: var(--color-chocolate);
+}
+
+.testimonial {
+    color: var(--color-text-light);
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-sm);
+    min-height: 80px;
+}
+
+.rating {
+    font-size: 1.2rem;
+    color: var(--color-chocolate);
+    transition: transform 0.3s ease;
+}
+
+.client-card:hover .rating {
+    transform: scale(1.1);
+}
+
+/* Trust Badges */
+.trust-badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light));
+    border-radius: 16px;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-white);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.badge:hover {
+    transform: translateX(10px) scale(1.05);
+}
+
+.badge-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--color-chocolate);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.badge:hover .badge-icon {
+    background: var(--color-primary-light);
+    transform: rotate(360deg);
+}
+
+.badge p {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .clients-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-badges {
+        grid-template-columns: 1fr;
+    }
+}
